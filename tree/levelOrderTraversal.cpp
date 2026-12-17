@@ -15,6 +15,14 @@ class Node{
     }
 };class Tree{
     public:
+    void preOrderTraversal(Node* root){
+        if (root == NULL){
+            return;
+        }
+        cout<< root->data<<" ";
+        preOrderTraversal(root->left);
+        preOrderTraversal(root->right);
+    }
     void levelOrderTraversal(Node* root){
         if(root == NULL){
             return;
@@ -56,5 +64,7 @@ int main(){
     cout<<"Level Order Traversal of the tree is: "<<endl;
     Tree t;
     t.levelOrderTraversal(root);
+    cout<<endl;
+    t.preOrderTraversal(root);
     return 0;
 }
