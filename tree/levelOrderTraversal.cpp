@@ -13,7 +13,8 @@ class Node{
         this->left = NULL;
         this->right = NULL;
     }
-};class Tree{
+};
+class Tree{
     public:
     void preOrderTraversal(Node* root){
         if (root == NULL){
