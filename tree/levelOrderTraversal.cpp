@@ -31,6 +31,14 @@ class Node{
         cout<< root->data<<" ";
         inOrderTraversal(root->right);
     }
+    void postOrderTraversal(Node* root){
+        if (root == NULL){
+            return;
+        }
+        postOrderTraversal(root->left);
+        postOrderTraversal(root->right);
+        cout<< root->data<<" ";
+    }
     
     void levelOrderTraversal(Node* root){
         if(root == NULL){
@@ -77,7 +85,6 @@ int main(){
     t.preOrderTraversal(root);
     cout<<endl;
     t.inOrderTraversal(root);
-    cout<<endl;
-    
+    cout<<endl;   
     return 0;
 }
