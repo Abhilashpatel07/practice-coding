@@ -87,6 +87,15 @@ class Tree{
         int rightCount = countNodes(root->right);
         return 1 + leftCount + rightCount;
     }
+    // height of tree
+    int height(Node* root){
+        if(root == NULL){
+            return 0;
+        }
+        int leftHeight = height(root->left);
+        int rightHeight = height(root->right);
+        return 1 + max(leftHeight, rightHeight);
+    }
 };
 int main(){
     Node* root = new Node(1);
@@ -107,5 +116,6 @@ int main(){
     cout<<endl;   
     cout<<"Sum of all nodes in the tree is: "<<t.sumOfNodes(root)<<endl;
     cout<<"Number of nodes in the tree is: "<<t.countNodes(root)<<endl;
+    cout<<"Height of the tree is: "<<t.height(root)<<endl;
     return 0;
 }
