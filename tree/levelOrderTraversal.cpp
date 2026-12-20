@@ -169,6 +169,30 @@ class Tree{
             cout<<it.second<<" ";
         }
     }
+    // left view of tree
+    void leftView(Node* root){
+        if(root == NULL){
+            return;
+        }
+        queue<Node*> q;
+        q.push(root);
+        while(!q.empty()){
+            int n = q.size();
+            for(int i = 1; i <= n; i++){
+                Node* curr = q.front();
+                q.pop();
+                if(i == 1){
+                    cout<<curr->data<<" ";
+                }
+                if(curr->left != NULL){
+                    q.push(curr->left);
+                }
+                if(curr->right != NULL){
+                    q.push(curr->right);
+                }
+            }
+        }
+    }
 };
 int main(){
     Node* root = new Node(1);
@@ -196,5 +220,8 @@ int main(){
     cout<<endl;
     cout<<"Bottom view of the tree is: "<<endl;
     t.bottomView(root);
+    cout<<endl;
+    cout<<"Left view of the tree is: "<<endl;
+    t.leftView(root);
     return 0;
 }
