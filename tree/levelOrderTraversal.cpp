@@ -1,6 +1,9 @@
 #include<iostream>
 #include<vector>
 #include<queue>
+#include<map>
+#include<algorithm>
+#include<unordered_map>
 
 using namespace std;
 class Node{
@@ -116,7 +119,32 @@ class Tree{
         helper(root, diameter);
         return diameter;
     }
-            
+    //top view of tree
+    void topView(Node* root){
+        if(root == NULL){
+            return;
+        }
+        map<int, int> mp;
+        queue<pair<Node*, int>> q;
+        q.push({root, 0});
+        while(!q.empty()){
+            Node* curr = q.front().first;
+            int currHD = q.front().second;
+            q.pop();
+            if(mp.find(currHD) == mp.end()){
+                mp[currHD] = curr->data;
+            }
+            if(curr->left != NULL){
+                q.push({curr->left, currHD - 1});
+            }
+            if(curr->right != NULL){
+                q.push({curr->right, currHD + 1});
+            }
+        }
+        for(auto it : mp){
+            cout<<it.second<<" ";
+        }
+    }
 };
 int main(){
     Node* root = new Node(1);
@@ -139,5 +167,7 @@ int main(){
     cout<<"Number of nodes in the tree is: "<<t.countNodes(root)<<endl;
     cout<<"Height of the tree is: "<<t.height(root)<<endl;
     cout<<"Diameter of the tree is: "<<t.diameter(root)<<endl;
+    cout<<"Top view of the tree is: "<<endl;
+    t.topView(root);
     return 0;
 }
