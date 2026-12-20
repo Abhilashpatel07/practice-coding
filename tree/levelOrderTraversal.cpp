@@ -96,6 +96,7 @@ class Tree{
         int rightHeight = height(root->right);
         return 1 + max(leftHeight, rightHeight);
     }
+    
 };
 int main(){
     Node* root = new Node(1);
