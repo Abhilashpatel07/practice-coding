@@ -145,6 +145,30 @@ class Tree{
             cout<<it.second<<" ";
         }
     }
+    // bottom view of tree
+    void bottomView(Node* root){
+        if(root == NULL){
+            return;
+        }
+        map<int, int> mp;
+        queue<pair<Node*, int>> q;
+        q.push({root, 0});
+        while(!q.empty()){
+            Node* curr = q.front().first;
+            int currHD = q.front().second;
+            q.pop();
+            mp[currHD] = curr->data;
+            if(curr->left != NULL){
+                q.push({curr->left, currHD - 1});
+            }
+            if(curr->right != NULL){
+                q.push({curr->right, currHD + 1});
+            }
+        }
+        for(auto it : mp){
+            cout<<it.second<<" ";
+        }
+    }
 };
 int main(){
     Node* root = new Node(1);
@@ -169,5 +193,8 @@ int main(){
     cout<<"Diameter of the tree is: "<<t.diameter(root)<<endl;
     cout<<"Top view of the tree is: "<<endl;
     t.topView(root);
+    cout<<endl;
+    cout<<"Bottom view of the tree is: "<<endl;
+    t.bottomView(root);
     return 0;
 }
