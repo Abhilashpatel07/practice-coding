@@ -96,7 +96,27 @@ class Tree{
         int rightHeight = height(root->right);
         return 1 + max(leftHeight, rightHeight);
     }
-    
+
+    // diameter of tree
+    int helper(Node* root, int& diameter){
+        if(root == NULL){
+            return 0;
+        }
+        int leftHeight = helper(root->left,diameter);
+        int rightHeight = helper(root->right, diameter);
+        int currentDiameter = leftHeight + rightHeight;
+        diameter = max(diameter, currentDiameter);
+        return 1 + max(leftHeight, rightHeight);
+    }
+    int diameter(Node* root){
+        if (root == NULL){
+            return 0;
+        }
+        int diameter = 0;
+        helper(root, diameter);
+        return diameter;
+    }
+            
 };
 int main(){
     Node* root = new Node(1);
@@ -118,5 +138,6 @@ int main(){
     cout<<"Sum of all nodes in the tree is: "<<t.sumOfNodes(root)<<endl;
     cout<<"Number of nodes in the tree is: "<<t.countNodes(root)<<endl;
     cout<<"Height of the tree is: "<<t.height(root)<<endl;
+    cout<<"Diameter of the tree is: "<<t.diameter(root)<<endl;
     return 0;
 }
