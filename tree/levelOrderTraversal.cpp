@@ -78,6 +78,15 @@ class Tree{
         int rightSum = sumOfNodes(root->right);
         return root->data + leftSum + rightSum;
     }
+    // count number of nodes
+    int countNodes(Node* root){
+        if(root == NULL){
+            return 0;
+        }
+        int leftCount = countNodes(root->left);
+        int rightCount = countNodes(root->right);
+        return 1 + leftCount + rightCount;
+    }
 };
 int main(){
     Node* root = new Node(1);
@@ -97,5 +106,6 @@ int main(){
     t.inOrderTraversal(root);
     cout<<endl;   
     cout<<"Sum of all nodes in the tree is: "<<t.sumOfNodes(root)<<endl;
+    cout<<"Number of nodes in the tree is: "<<t.countNodes(root)<<endl;
     return 0;
 }
