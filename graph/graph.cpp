@@ -1,6 +1,7 @@
 #include<iostream>
 #include<vector>
 #include<list>
+#include<queue>
 using namespace std;
 class Graph{
     int V;
@@ -13,6 +14,24 @@ class Graph{
     void addEdge(int u, int v){
         l[u].push_back(v);
         l[v].push_back(u);
+    }
+    void BFS(){
+        queue<int> q;
+        vector<int> vis(V, false);
+        q.push(0);
+        vis[0] = true;
+        while(q.size()> 0){
+            int curr = q.front();
+            cout<< curr<<" ";
+            q.pop();
+            for(int v : l[curr]){
+                if(!vis[v]){
+                    vis[v] = true;
+                    q.push(v);
+                }
+            }
+        }
+
     }
     void print(){
         for(int u = 0; u<V; u++){
@@ -31,6 +50,7 @@ int main(){
     graph.addEdge(1,3);
     graph.addEdge(2,3);
     graph.print();
+    graph.BFS();
 
 
     return 0;
