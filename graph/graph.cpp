@@ -15,7 +15,10 @@ class Graph{
         l[u].push_back(v);
         l[v].push_back(u);
     }
+
+    
     void BFS(){
+        cout<<" ----BFS TRAVERSAL ----"<< endl;
         queue<int> q;
         vector<int> vis(V, false);
         q.push(0);
@@ -31,6 +34,26 @@ class Graph{
                 }
             }
         }
+        cout <<endl;
+
+    }
+    
+   
+    void dfsHelper(int start, vector<bool> & vis){
+        
+        cout<< start<< " ";
+        vis[start] = true;
+        for(int v : l[start]){
+            if(!vis[v]){
+            dfsHelper(v, vis);
+            }
+        }
+    }
+    void DFS(){
+        cout << "----- DFS TRAVERSAL ---- "<< endl;
+        vector<bool> vis(V, false);
+        dfsHelper(0, vis);
+        cout<< endl;
 
     }
     void print(){
@@ -51,6 +74,7 @@ int main(){
     graph.addEdge(2,3);
     graph.print();
     graph.BFS();
+    graph.DFS();
 
 
     return 0;
