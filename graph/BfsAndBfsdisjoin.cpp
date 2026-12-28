@@ -35,24 +35,53 @@ class Graph{
 
     }
     void BFS(){
+        cout<<"----BFS TRAVERSAL-----"<<endl;
         vector<bool> vis(V, false);
         for(int i =0; i<V; i++){
             if(!vis[i]){
            BFSHelper(i, vis);
             }
         }
+        cout<< endl;
+
+    }
+    void dfsHelper(int start, vector<bool> &vis){
+        cout<< start<< " ";
+        vis[start] = true;
+        for(int v : l[start]){
+            if(!vis[v]){
+                dfsHelper(v,vis);
+            }
+        }
+    }
+    void DFS(){
+        cout<< "----- DFS TRAVERSAL------"<<endl;
+        vector<bool> vis(V, false);
+        for(int i =0; i<V; i++){
+            if(!vis[i]){
+                dfsHelper(i, vis);
+            }
+        }
+        cout<< endl;
 
     }
 
 };
 int main(){
-    Graph g(5);
-    g.addEdge(0,1);
-    g.addEdge(1,3);
-    g.addEdge(1,2);
-    g.addEdge(2,3);
-    g.addEdge(2,4);
-    g.BFS();
+   
+        Graph g(10);
+        g.addEdge(0, 1);
+        g.addEdge(0, 2);
+        g.addEdge(0, 3);
+        g.addEdge(1, 4);
+        g.addEdge(1, 5);
+        g.addEdge(2, 6);
+        g.addEdge(3, 7);
+        g.addEdge(4, 8);
+        g.addEdge(5, 9);
+        g.addEdge(6, 9);
+        g.BFS();
+        g.DFS();
 
     
     return 0;
