@@ -12,10 +12,11 @@ void bubbleSort(vector<int> &nums){
             }
         }
     }
-    cout<<" After bubble sort : ";
+    cout<<"cdAfter bubble sort : ";
     for(int i =0; i<n; i++){
         cout<<nums[i]<<" ";
     }
+    cout<<endl;
 }
 void selectionSort(vector<int> &nums){
     int n = nums.size();
@@ -32,11 +33,12 @@ void selectionSort(vector<int> &nums){
     for(int i =0; i<n; i++){
         cout<<nums[i]<<" ";
     }
+    cout<<endl;
 
 }
 void insertionSort(vector<int> & nums){
     int n = nums.size();
-    for(int i = 1; i<n-1; i++){
+    for(int i = 1; i<n; i++){
         int curr = nums[i];
         int prev =i-1;
         while(prev>=0 && nums[prev] > curr){
@@ -49,6 +51,7 @@ void insertionSort(vector<int> & nums){
     for(int i =0; i<n; i++){
         cout<<nums[i]<<" ";
     }
+    cout<<endl;
 
 }
  
@@ -62,6 +65,8 @@ int main(){
         cout<<"Enter the "<< i+1<<" element : ";
         cin>>nums[i];
     }
+    bubbleSort(nums);
     selectionSort(nums);
+    insertionSort(nums);
    
 }
