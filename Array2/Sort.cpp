@@ -12,7 +12,7 @@ void bubbleSort(vector<int> &nums){
             }
         }
     }
-    cout<<"cdAfter bubble sort : ";
+    cout<<"After bubble sort : ";
     for(int i =0; i<n; i++){
         cout<<nums[i]<<" ";
     }
