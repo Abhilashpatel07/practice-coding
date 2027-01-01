@@ -1,14 +1,8 @@
 #include<iostream>
+#include<vector>
 using namespace std;
-int main(){
-    int n; 
-    cout<<"Enter the value of n : ";
-    cin>>n;
-    int nums[n];
-    for(int i = 0; i<n; i++){
-        cout<<"Enter the "<< i+1<<" element : ";
-        cin>>nums[i];
-    }
+void bubbleSort(vector<int> &nums){
+    int n = nums.size();
     for(int i =0; i<n-1; i++){
         for(int j  = 0; j<n-i-1; j++){
             if(nums[j]> nums[j+1]){
@@ -18,7 +12,39 @@ int main(){
             }
         }
     }
+    cout<<" After bubble sort : ";
     for(int i =0; i<n; i++){
         cout<<nums[i]<<" ";
     }
+}
+void selectionSort(vector<int> &nums){
+    int n = nums.size();
+    for(int i = 0; i<n-1; i++){
+        int smallIdx = i;
+        for(int j = i+1; j<n; j++){
+            if(nums[j]<nums[smallIdx]){
+                smallIdx = j;
+            }
+        }
+        swap(nums[i], nums[smallIdx]);
+}
+    cout<<"After selection sort : ";
+    for(int i =0; i<n; i++){
+        cout<<nums[i]<<" ";
+    }
+
+}
+ 
+ 
+int main(){
+    int n; 
+    cout<<"Enter the value of n : ";
+    cin>>n;
+    vector<int> nums(n);
+    for(int i = 0; i<n; i++){
+        cout<<"Enter the "<< i+1<<" element : ";
+        cin>>nums[i];
+    }
+    selectionSort(nums);
+   
 }
